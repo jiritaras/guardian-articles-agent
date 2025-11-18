@@ -1,0 +1,236 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                    GUARDIAN AGENT                                ║
+║          LangGraph + MCP + Tavily + LangSmith                    ║
+╚══════════════════════════════════════════════════════════════════╝
+
+🎉 DĚKUJI ZA STAŽENÍ!
+
+📦 CO JSI PRÁVĚ ZÍSKAL:
+
+Production-ready AI agent, který:
+✓ Najde 3 nejčtenější články z Guardian.co.uk
+✓ Extrahuje jejich obsah pomocí Tavily API (přes MCP)
+✓ Vytvoří stručná shrnutí
+✓ Monitoruje běh přes LangSmith
+✓ Plně připravený pro VS Code
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 RYCHLÝ START (5 minut):
+
+1. ROZBAL ZIP
+   └─ Otevři ve VS Code nebo terminálu
+
+2. SPUSŤ INSTALACI
+   cd guardian-agent
+   bash install.sh
+   
+   (na Windows: použij Git Bash nebo WSL)
+
+3. NASTAV API KLÍČE
+   Edituj soubor .env a přidej:
+   
+   OPENAI_API_KEY=sk-...
+   TAVILY_API_KEY=tvly-...
+   LANGSMITH_API_KEY=lsv2_... (volitelné)
+   
+   📍 Kde získat klíče:
+   • OpenAI: https://platform.openai.com/api-keys
+   • Tavily: https://app.tavily.com/home (1000 requestů ZDARMA!)
+   • LangSmith: https://smith.langchain.com/settings
+
+4. TESTUJ SETUP
+   source venv/bin/activate
+   python src/test_setup.py
+
+5. SPUSŤ AGENTA
+   python src/agent.py
+   
+   Počkej 15-30 sekund... 🎬
+   
+   ✓ Uvidíš 3 shrnutí článků z Guardianu!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 STRUKTURA PROJEKTU:
+
+guardian-agent/
+├── src/
+│   ├── agent.py                 ← Hlavní agent (LangGraph)
+│   ├── tavily_mcp_server.py     ← MCP server pro Tavily
+│   └── test_setup.py            ← Test nastavení
+├── .env.example                 ← Šablona pro API klíče
+├── requirements.txt             ← Python závislosti
+├── install.sh                   ← Instalační script
+├── README.md                    ← Kompletní dokumentace
+├── VSCODE_SETUP.md             ← VS Code průvodce
+└── EXAMPLE_OUTPUT.md           ← Ukázky výstupů
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOKUMENTACE:
+
+Otevři tyto soubory pro detaily:
+
+1. README.md
+   → Kompletní dokumentace
+   → Troubleshooting
+   → Customizace
+
+2. VSCODE_SETUP.md
+   → Nastavení VS Code
+   → Debugging
+   → Shortcuts
+
+3. EXAMPLE_OUTPUT.md
+   → Ukázky výstupů
+   → Očekávané chování
+   → LangSmith traces
+
+4. PROJECT_SUMMARY.md
+   → Technický přehled
+   → Architektura
+   → Performance
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 RYCHLÉ PŘÍKAZY:
+
+# Aktivace prostředí
+source venv/bin/activate
+
+# Spuštění agenta
+python src/agent.py
+
+# Test nastavení
+python src/test_setup.py
+
+# Debug ve VS Code
+1. Otevři projekt ve VS Code
+2. Stiskni F5
+3. Nastav breakpointy
+4. Krokuj kódem!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ KONFIGURACE:
+
+V .env souboru můžeš měnit:
+
+AGENT_MODEL=gpt-4o              # Model
+AGENT_TEMPERATURE=0.0           # Kreativita (0.0-1.0)
+MAX_ARTICLES=3                  # Počet článků
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎨 CUSTOMIZACE:
+
+Změnit web (např. BBC místo Guardian):
+→ Edituj src/agent.py, řádek ~210
+→ Změň 'theguardian.com' na 'bbc.com'
+
+Více článků:
+→ .env soubor: MAX_ARTICLES=5
+
+Časový filtr:
+→ src/agent.py: "time_range": "week"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🐛 ŘEŠENÍ PROBLÉMŮ:
+
+"Module not found":
+→ source venv/bin/activate
+→ pip install -r requirements.txt
+
+"API key not found":
+→ Zkontroluj .env soubor
+→ Ujisti se, že klíče nejsou prázdné
+
+"No articles found":
+→ Zkontroluj připojení k internetu
+→ Ověř platnost Tavily API klíče
+
+Více v README.md → Troubleshooting
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 CO PROJEKT OBSAHUJE:
+
+✓ LangGraph agentic workflow
+✓ Model Context Protocol (MCP) integrace
+✓ Tavily API pro web search
+✓ LangSmith monitoring
+✓ VS Code debug konfigurace
+✓ Kompletní dokumentace
+✓ Error handling
+✓ Production-ready kód
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💰 NÁKLADY:
+
+Typický běh:
+• Tokens: 2,000-5,000
+• Cena: $0.05-$0.15 (GPT-4o)
+• Čas: 15-30 sekund
+
+Tavily FREE tier: 1,000 requestů/měsíc
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎓 CO SE NAUČÍŠ:
+
+• LangGraph workflows
+• MCP protokol
+• Agentic AI patterns
+• Tool calling
+• Production best practices
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 PODPORA:
+
+Máš problémy?
+1. Přečti README.md
+2. Spusť: python src/test_setup.py
+3. Check logs/ adresář
+4. Enable verbose: export LANGCHAIN_VERBOSE=true
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 DALŠÍ KROKY:
+
+Po prvním úspěšném běhu:
+
+1. Prozkoumej LangSmith traces
+   → smith.langchain.com
+   → Projekt: guardian-agent
+
+2. Experimentuj
+   → Zkus různé weby
+   → Změň počet článků
+   → Upravuj prompty
+
+3. Rozšiř
+   → Přidej další MCP nástroje
+   → Vytvoř web interface
+   → Integruj s dalšími systémy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ HOTOVO!
+
+Projekt je 100% funkční a připravený k použití.
+Stačí nastavit API klíče a spustit!
+
+Built with ❤️ using:
+• LangGraph - Agentic orchestration
+• MCP - Tool integration
+• Tavily - AI web search
+• OpenAI GPT-4o - Language model
+• LangSmith - Monitoring
+
+Happy building! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

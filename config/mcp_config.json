@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tavily": {
+      "url": "https://mcp.tavily.com/mcp/",
+      "transport": "sse",
+      "description": "Tavily search and extract API for web content retrieval"
+    }
+  }
+}
